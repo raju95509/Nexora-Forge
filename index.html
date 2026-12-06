@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Forge | We Build & Guide Software Development Projects</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0066FF',
+                            sky: '#0284C7',
+                            dark: '#0F172A',
+                            slate: '#1E293B',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'glow': '0 0 30px rgba(0, 102, 255, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle grid background & glassmorphism helpers */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0066FF] to-[#0284C7] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom Anvil & Code SVG Icon -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 10H3c0 2.5 1.8 4.5 4 4.8V18H5v2h14v-2h-2v-3.2c2.2-.3 4-2.3 4-4.8h-4"/>
+                            <path d="M7 6h10v4H7z"/>
+                            <path d="M10 13l-1.5 1.5L10 16"/>
+                            <path d="M14 13l1.5 1.5L14 16"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-[#0F172A] block leading-none">
+                            Nexora <span class="text-[#0066FF]">Forge</span>
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 block mt-0.5">
+                            Build & Guide
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-[#0066FF] transition-colors">Services</a>
+                    <a href="#portfolio" class="text-sm font-semibold text-slate-600 hover:text-[#0066FF] transition-colors">Portfolio</a>
+                    <a href="#process" class="text-sm font-semibold text-slate-600 hover:text-[#0066FF] transition-colors">Process</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-[#0066FF] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Primary CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0066FF] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm hover:shadow-glow transition-all">
+                        <span>Start a Project</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#services" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066FF]">Services</a>
+            <a href="#portfolio" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066FF]">Portfolio</a>
+            <a href="#process" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066FF]">Process</a>
+            <a href="#contact" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0066FF]">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-[#0066FF] text-white font-semibold shadow-md">
+                    <span>Start a Project</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 bg-grid-pattern overflow-hidden">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-500/10 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-sky-400/10 blur-3xl rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Credential Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-blue-200/80 shadow-sm mb-8">
+                    <span class="flex h-2 w-2 rounded-full bg-[#0066FF] animate-ping"></span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-800 tracking-tight">
+                        Salesforce Certified Platform Developer I <span class="text-[#0066FF] mx-1">•</span> Full-Stack Engineering
+                    </span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-[1.12] mb-6">
+                    We Build & Guide <br class="hidden sm:block" />
+                    <span class="bg-gradient-to-r from-[#0066FF] to-[#0284C7] bg-clip-text text-transparent">
+                        Software Development Projects
+                    </span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10">
+                    From production-ready full-stack web apps and custom Salesforce CRM automation to end-to-end B.Tech capstone project mentorship.
+                </p>
+
+                <!-- Primary & Secondary CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#0066FF] hover:bg-blue-700 text-white font-semibold text-base shadow-lg hover:shadow-glow transition-all transform hover:-translate-y-0.5">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        <span>Book Free Consultation</span>
+                    </a>
+                    <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-200 font-semibold text-base shadow-sm transition-all">
+                        <span>Explore Work</span>
+                        <i data-lucide="layers" class="w-5 h-5 text-[#0066FF]"></i>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                    <div class="bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-5 shadow-soft flex items-center gap-4 text-left">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#0066FF] flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-[#0F172A] text-base">Salesforce Certified</div>
+                            <div class="text-xs text-slate-500 font-medium">Platform Developer I</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-5 shadow-soft flex items-center gap-4 text-left">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center shrink-0">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-[#0F172A] text-base">Full-Stack & AI/GIS</div>
+                            <div class="text-xs text-slate-500 font-medium">Scalable Modern Systems</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-5 shadow-soft flex items-center gap-4 text-left">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="rocket" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-[#0F172A] text-base">End-to-End Delivery</div>
+                            <div class="text-xs text-slate-500 font-medium">Architecture to Deployment</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="py-20 lg:py-28 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0066FF] bg-blue-50 px-3.5 py-1.5 rounded-full">
+                    What We Do
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] mt-4 mb-4">
+                    Tailored Engineering & Project Mentorship
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Whether you are launching a commercial product, automating enterprise CRM workflows, or defending your final-year engineering capstone, we forge reliable software.
+                </p>
+            </div>
+
+            <!-- 3 Service Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="reveal group bg-slate-50 hover:bg-white rounded-3xl p-8 border border-slate-200/80 hover:border-blue-300 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0066FF] to-[#0284C7] text-white flex items-center justify-center mb-6 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="code-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#0F172A] mb-3">
+                            Full-Stack Web & App Development
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Custom business websites, e-commerce platforms, real-time booking engines, and role-based admin dashboards engineered for speed, security, and mobile responsiveness.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Core Stack</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">React</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Next.js</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Python (Flask)</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">PHP</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal group bg-slate-50 hover:bg-white rounded-3xl p-8 border border-slate-200/80 hover:border-blue-300 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0284C7] to-cyan-500 text-white flex items-center justify-center mb-6 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="cloud-cog" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#0F172A] mb-3">
+                            Salesforce CRM Solutions
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Certified Salesforce development covering custom Apex triggers, Lightning Web Components (LWC), Record-Triggered Flows, Data Loader migrations, and REST API integrations.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Salesforce Ecosystem</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Apex</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">LWC</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Flows</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">REST APIs</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Data Loader</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal group bg-slate-50 hover:bg-white rounded-3xl p-8 border border-slate-200/80 hover:border-blue-300 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F172A] to-slate-700 text-white flex items-center justify-center mb-6 shadow-md group-hover:scale-105 transition-transform">
+                            <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#0F172A] mb-3">
+                            B.Tech Capstone & Academic Guidance
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Complete system architecture design, AI/ML & GIS integration, 1-on-1 source code walkthroughs, and IEEE paper / project review documentation support so you present with confidence.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Deliverables</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">AI/ML & GIS</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Code Walkthroughs</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">IEEE Docs</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">Viva Prep</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS SHOWCASE -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0066FF] bg-blue-100/70 px-3.5 py-1.5 rounded-full">
+                        Featured Work
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] mt-4">
+                        Production Systems & Platforms
+                    </h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#0066FF] text-white shadow-sm transition-all">
+                        All
+                    </button>
+                    <button data-filter="fullstack" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-[#0066FF] border border-slate-200 transition-all">
+                        Full-Stack
+                    </button>
+                    <button data-filter="logistics-health" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-[#0066FF] border border-slate-200 transition-all">
+                        Logistics & Healthcare
+                    </button>
+                    <button data-filter="ai-academic" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:text-[#0066FF] border border-slate-200 transition-all">
+                        AI & Academic
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+                
+                <!-- Project 1: FoodLink -->
+                <article data-category="fullstack ai-academic" class="project-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-gradient-to-br from-[#0F172A] via-slate-800 to-[#0284C7] p-6 relative flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold">
+                                AI & GIS Social Impact
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="font-display font-extrabold text-2xl text-white">FoodLink</h3>
+                            <p class="text-blue-200 text-xs font-medium mt-1">Surplus Food Redistribution & NGO Matching</p>
+                        </div>
+                        <!-- Decorative SVG Map Grid -->
+                        <svg class="absolute right-0 bottom-0 w-48 h-48 text-white/5 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                            <circle cx="70" cy="70" r="45" stroke="currentColor" stroke-width="8"/>
+                            <circle cx="70" cy="70" r="25" stroke="currentColor" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            AI & GIS-enabled platform that connects food donors with nearby verified NGOs in real time, optimizing pickup routes and shelf-life matching to eliminate urban food waste.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Python</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Flask</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">GIS</span>
+                            </div>
+                            <a href="#contact" class="text-sm font-bold text-[#0066FF] hover:text-blue-800 inline-flex items-center gap-1 shrink-0 ml-2">
+                                <span>Request Demo</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Consult My Doctor -->
+                <article data-category="fullstack logistics-health" class="project-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-gradient-to-br from-[#0066FF] via-blue-600 to-indigo-800 p-6 relative flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold">
+                                Healthcare Ecosystem
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+                                <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="font-display font-extrabold text-2xl text-white">Consult My Doctor</h3>
+                            <p class="text-blue-100 text-xs font-medium mt-1">Multi-Platform Appointment & Live Token System</p>
+                        </div>
+                        <svg class="absolute right-4 bottom-2 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Multi-platform healthcare appointment and live queue token booking ecosystem synchronizing clinic dashboards, doctor schedules, and patient mobile updates in real time.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Next.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Node.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Flutter</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">MySQL</span>
+                            </div>
+                            <a href="#contact" class="text-sm font-bold text-[#0066FF] hover:text-blue-800 inline-flex items-center gap-1 shrink-0 ml-2">
+                                <span>Request Demo</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Pack Your Homes / Moveasy -->
+                <article data-category="fullstack logistics-health" class="project-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-gradient-to-br from-slate-900 via-[#0F172A] to-blue-900 p-6 relative flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold">
+                                Relocation & SaaS
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+                                <i data-lucide="package-check" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="font-display font-extrabold text-2xl text-white">Pack Your Homes / Moveasy</h3>
+                            <p class="text-sky-300 text-xs font-medium mt-1">Relocation Logistics & Vendor Onboarding Platform</p>
+                        </div>
+                        <svg class="absolute right-4 bottom-2 w-36 h-36 text-white/5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            End-to-end relocation logistics and verified vendor onboarding web platform featuring instant moving cost estimation, inventory checklists, and booking management.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Next.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">PHP</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Tailwind</span>
+                            </div>
+                            <a href="#contact" class="text-sm font-bold text-[#0066FF] hover:text-blue-800 inline-flex items-center gap-1 shrink-0 ml-2">
+                                <span>Request Demo</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: HaulMatch -->
+                <article data-category="logistics-health ai-academic" class="project-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="h-52 bg-gradient-to-br from-[#0284C7] via-sky-700 to-[#0F172A] p-6 relative flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold">
+                                Freight & Geospatial
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10">
+                            <h3 class="font-display font-extrabold text-2xl text-white">HaulMatch</h3>
+                            <p class="text-sky-200 text-xs font-medium mt-1">Freight Logistics & Return-Load Matching</p>
+                        </div>
+                        <svg class="absolute right-4 bottom-2 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Freight logistics and return-load matching web platform with interactive corridor mapping, reducing empty truck return trips and connecting shippers with verified carriers.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Flask</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0066FF] text-xs font-semibold">Leaflet.js</span>
+                            </div>
+                            <a href="#contact" class="text-sm font-bold text-[#0066FF] hover:text-blue-800 inline-flex items-center gap-1 shrink-0 ml-2">
+                                <span>Request Demo</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS (3-STEP PROCESS) -->
+    <section id="process" class="py-20 lg:py-28 bg-[#0F172A] text-white relative overflow-hidden">
+        <!-- Subtle background decoration -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#0066FF]/15 blur-3xl rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-400 bg-sky-500/10 border border-sky-400/20 px-3.5 py-1.5 rounded-full">
+                    Transparent Workflow
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4 mb-4">
+                    How We Forge Your Project
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    A structured, milestone-driven process designed for zero surprises, clear communication, and on-time delivery.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 01 -->
+                <div class="reveal bg-slate-800/60 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-8 relative">
+                    <div class="font-display font-extrabold text-5xl text-[#0066FF]/30 mb-4">01</div>
+                    <div class="w-12 h-12 rounded-2xl bg-[#0066FF]/20 text-sky-400 flex items-center justify-center mb-5">
+                        <i data-lucide="message-square-plus" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">
+                        Share Your Idea / Requirement
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Tell us about your business problem, Salesforce workflow bottleneck, or B.Tech abstract. We analyze feasibility, tech stack, and timeline on a free discovery call.
+                    </p>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="reveal bg-slate-800/60 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-8 relative">
+                    <div class="font-display font-extrabold text-5xl text-[#0066FF]/30 mb-4">02</div>
+                    <div class="w-12 h-12 rounded-2xl bg-[#0066FF]/20 text-sky-400 flex items-center justify-center mb-5">
+                        <i data-lucide="git-branch" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">
+                        Architecture & Milestone Build
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        We design the database schema, UI wireframes, and core modules with iterative demos at every milestone so you can test progress firsthand.
+                    </p>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="reveal bg-slate-800/60 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-8 relative">
+                    <div class="font-display font-extrabold text-5xl text-[#0066FF]/30 mb-4">03</div>
+                    <div class="w-12 h-12 rounded-2xl bg-[#0066FF]/20 text-sky-400 flex items-center justify-center mb-5">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">
+                        Deployment, Walkthrough & Support
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Complete cloud deployment, clean source code handover, 1-on-1 architecture walkthroughs, documentation, and post-launch technical support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE PROJECT INQUIRY / QUOTE ESTIMATOR SECTION -->
+    <section id="contact" class="py-20 lg:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-50 rounded-[2.5rem] border border-slate-200/90 p-6 sm:p-10 lg:p-14 shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left Column: Direct Info & Outreach Links -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#0066FF] bg-blue-100/70 px-3.5 py-1.5 rounded-full">
+                                Let's Build Together
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] mt-4 mb-4">
+                                Start Your Project or Get an Instant Estimate
+                            </h2>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                Select your project category, share a quick brief, and get a tailored roadmap and quote directly from <strong class="text-slate-900">Lachhannagari Nagaraju</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Founder Profile Card -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0066FF] to-[#0F172A] text-white font-display font-bold text-xl flex items-center justify-center shrink-0">
+                                LN
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-slate-900 text-base">Lachhannagari Nagaraju</div>
+                                <div class="text-xs font-semibold text-[#0066FF]">Founder, Nexora Forge</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Salesforce Certified Platform Developer I</div>
+                            </div>
+                        </div>
+
+                        <!-- Direct Outreach Channels -->
+                        <div class="space-y-3">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Direct Connect & Profiles</div>
+                            
+                            <a href="https://wa.me/919550900000?text=Hi%20Nagaraju,%20I%20visited%20Nexora%20Forge%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-900 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-sm">Chat on WhatsApp</div>
+                                        <div class="text-xs text-emerald-700">Fastest response for project quotes</div>
+                                    </div>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-5 h-5 text-emerald-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </a>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <a href="https://github.com/raju95509" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 transition-all">
+                                    <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="github" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <div class="font-bold text-xs">GitHub</div>
+                                        <div class="text-xs text-slate-500 truncate">@raju95509</div>
+                                    </div>
+                                </a>
+
+                                <a href="https://instagram.com/nexoraforge" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 transition-all">
+                                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <div class="font-bold text-xs">Instagram</div>
+                                        <div class="text-xs text-slate-500 truncate">@nexoraforge</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Quote Estimator Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                            <!-- Form State -->
+                            <form id="inquiry-form" class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-800 mb-3">
+                                        1. Select Project Category
+                                    </label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="category-selector">
+                                        <button type="button" data-category="Business Website / Web App" data-estimate="Typical Timeline: 1–4 Weeks" class="category-option active text-left p-4 rounded-2xl border-2 border-[#0066FF] bg-blue-50/60 transition-all">
+                                            <i data-lucide="globe" class="w-5 h-5 text-[#0066FF] mb-2"></i>
+                                            <div class="font-bold text-xs text-slate-900">Business Website / Web App</div>
+                                        </button>
+
+                                        <button type="button" data-category="Salesforce CRM" data-estimate="Typical Timeline: 1–3 Weeks" class="category-option text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-300 bg-white transition-all">
+                                            <i data-lucide="cloud" class="w-5 h-5 text-[#0284C7] mb-2"></i>
+                                            <div class="font-bold text-xs text-slate-900">Salesforce CRM</div>
+                                        </button>
+
+                                        <button type="button" data-category="B.Tech Capstone Project" data-estimate="Includes Code + Walkthrough + Docs" class="category-option text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-300 bg-white transition-all">
+                                            <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-600 mb-2"></i>
+                                            <div class="font-bold text-xs text-slate-900">B.Tech Capstone Project</div>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2.5 flex items-center gap-2 text-xs font-medium text-[#0066FF]">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                        <span id="estimate-badge">Typical Timeline: 1–4 Weeks</span>
+                                    </div>
+                                    <input type="hidden" id="selected-category" value="Business Website / Web App">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="client-name" class="block text-sm font-bold text-slate-800 mb-2">
+                                            2. Your Name *
+                                        </label>
+                                        <input type="text" id="client-name" required placeholder="e.g. Karthik Reddy" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0066FF] focus:ring-4 focus:ring-blue-500/10 outline-none text-sm transition-all">
+                                    </div>
+
+                                    <div>
+                                        <label for="client-contact" class="block text-sm font-bold text-slate-800 mb-2">
+                                            3. Phone / WhatsApp Number *
+                                        </label>
+                                        <input type="tel" id="client-contact" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0066FF] focus:ring-4 focus:ring-blue-500/10 outline-none text-sm transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="project-brief" class="block text-sm font-bold text-slate-800 mb-2">
+                                        4. Project Brief / Requirements *
+                                    </label>
+                                    <textarea id="project-brief" rows="4" required placeholder="Describe your idea, features needed, target deadline, or college project domain..." class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0066FF] focus:ring-4 focus:ring-blue-500/10 outline-none text-sm transition-all resize-none"></textarea>
+                                </div>
+
+                                <!-- Inline Validation Message Box (No alert() used) -->
+                                <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                                    <span>Please fill in your name, contact number, and a short project brief.</span>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-[#0066FF] hover:bg-blue-700 text-white font-bold text-base shadow-lg hover:shadow-glow transition-all flex items-center justify-center gap-2">
+                                    <span>Get Free Quote & Consultation</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+
+                            <!-- Instant Confirmation State -->
+                            <div id="inquiry-success" class="hidden text-center py-8 space-y-5">
+                                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-extrabold text-2xl text-slate-900">Inquiry Logged!</h3>
+                                    <p class="text-slate-600 text-sm mt-2 max-w-md mx-auto">
+                                        Thank you, <span id="confirm-name" class="font-bold text-slate-900"></span>! Your request for <span id="confirm-category" class="font-bold text-[#0066FF]"></span> is ready.
+                                    </p>
+                                </div>
+
+                                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left text-xs text-slate-600 space-y-1.5 max-w-md mx-auto">
+                                    <div><span class="font-bold text-slate-800">Contact:</span> <span id="confirm-phone"></span></div>
+                                    <div><span class="font-bold text-slate-800">Summary:</span> <span id="confirm-brief"></span></div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                                    <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition-all">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        <span>Send Directly on WhatsApp</span>
+                                    </a>
+                                    <button type="button" id="reset-form-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-all">
+                                        Submit Another Inquiry
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CLEAN FOOTER -->
+    <footer class="bg-[#0F172A] text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-[#0066FF] flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 10H3c0 2.5 1.8 4.5 4 4.8V18H5v2h14v-2h-2v-3.2c2.2-.3 4-2.3 4-4.8h-4"/>
+                                <path d="M7 6h10v4H7z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-white">Nexora Forge</span>
+                    </div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mt-2">
+                        WE BUILD & GUIDE SOFTWARE DEVELOPMENT PROJECTS
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap gap-6 text-sm font-medium">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                    <a href="#process" class="hover:text-white transition-colors">Process</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Start a Project</a>
+                    <a href="https://github.com/raju95509" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>
+                    Nexora Forge — Operated by <span class="text-white font-semibold">Lachhannagari Nagaraju</span> | Kadapa, Andhra Pradesh, India
+                </p>
+                <p>&copy; <span id="current-year"></span> Nexora Forge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Set dynamic copyright year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Portfolio Category Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button styles
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-[#0066FF]', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    btn.classList.add('bg-[#0066FF]', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+
+                    const selectedFilter = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        if (selectedFilter === 'all' || categories.includes(selectedFilter)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Interactive Category Selector in Quote Form
+            const categoryOptions = document.querySelectorAll('.category-option');
+            const selectedCategoryInput = document.getElementById('selected-category');
+            const estimateBadge = document.getElementById('estimate-badge');
+
+            categoryOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    categoryOptions.forEach(opt => {
+                        opt.classList.remove('border-[#0066FF]', 'bg-blue-50/60');
+                        opt.classList.add('border-slate-200', 'bg-white');
+                    });
+                    option.classList.add('border-[#0066FF]', 'bg-blue-50/60');
+                    option.classList.remove('border-slate-200', 'bg-white');
+
+                    selectedCategoryInput.value = option.getAttribute('data-category');
+                    estimateBadge.textContent = option.getAttribute('data-estimate');
+                });
+            });
+
+            // 5. Form Submission & Instant Confirmation State
+            const inquiryForm = document.getElementById('inquiry-form');
+            const inquirySuccess = document.getElementById('inquiry-success');
+            const formError = document.getElementById('form-error');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('client-name').value.trim();
+                const contact = document.getElementById('client-contact').value.trim();
+                const brief = document.getElementById('project-brief').value.trim();
+                const category = selectedCategoryInput.value;
+
+                if (!name || !contact || !brief) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+
+                // Populate confirmation summary
+                document.getElementById('confirm-name').textContent = name;
+                document.getElementById('confirm-category').textContent = category;
+                document.getElementById('confirm-phone').textContent = contact;
+                document.getElementById('confirm-brief').textContent = brief;
+
+                // Construct pre-filled WhatsApp message link
+                const waMessage = encodeURIComponent(
+                    `Hi Nagaraju (Nexora Forge),\n\nName: ${name}\nCategory: ${category}\nContact: ${contact}\nProject Brief: ${brief}`
+                );
+                document.getElementById('whatsapp-direct-link').href = `https://wa.me/919550946407?text=${waMessage}`;
+
+                // Swap form for confirmation panel
+                inquiryForm.classList.add('hidden');
+                inquirySuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                inquiryForm.reset();
+                inquirySuccess.classList.add('hidden');
+                inquiryForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
